@@ -1,40 +1,41 @@
-
-class Person {
-    String name;
-    String className;
-
-    public Person(String name, String className) {
-        this.name = name;
-        this.className = className;
-
-        System.out.println("Name = " + this.name);
-        System.out.println("Class = " + this.className);
-    }
-}
-
-class Student extends Person {
-    String branch;
+class Student {
     int rollNo;
+    String name;
+    double m1, m2, m3;
 
-    public Student(String name, String className, String branch, int rollNo) {
-        super(name, className);
+    void setDetails(int r, String n, double a, double b, double c) {
+        rollNo = r;
+        name = n;
+        m1 = a;
+        m2 = b;
+        m3 = c;
+    }
 
-        this.branch = branch;
-        this.rollNo = rollNo;
+    double total() {
+        return m1 + m2 + m3;
+    }
 
-        System.out.println("Branch = " + this.branch);
-        System.out.println("Roll No = " + this.rollNo);
+    double percentage() {
+        return total() / 3;
+    }
+
+    void display() {
+        System.out.println(rollNo + " " + name);
+        System.out.println("Total: " + total());
+        System.out.println("Percentage: " + percentage());
     }
 }
 
 public class Main {
     public static void main(String[] args) {
 
-        Student s1 = new Student(
-            "Varun",
-            "Third Year",
-            "Computer Engineering",
-            101
-        );
+        Student s1 = new Student();
+        Student s2 = new Student();
+
+        s1.setDetails(101, "Rahul", 80, 85, 90);
+        s2.setDetails(102, "Priya", 75, 88, 92);
+
+        s1.display();
+        s2.display();
     }
 }
